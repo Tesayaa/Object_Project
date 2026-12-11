@@ -1,18 +1,86 @@
 #include "BudgetStudent.h"
+#include "Course.h"
+#include "ForeignStudent.h"
 #include "PaidStudent.h"
+#include "Professor.h"
 
 #include <iostream>
 #include <vector>
 
+namespace {
+
+void printCourse(const Course& course) {
+    std::cout << course.getName() << " (Prof. "
+              << course.getProfessor()->getName() << ")\n";
+    std::cout << "  Topics: " << course.getTopics().size() << '\n';
+    for (const std::string& topic : course.getTopics()) {
+        std::cout << "  - " << topic << '\n';
+    }
+    std::cout << "  Students: " << course.getStudentCount() << '\n';
+    for (const Student* student : course.getStudents()) {
+        std::cout << "  - " << student->getName() << " (" << student->getStatus() << ")";
+        std::cout << '\n';
+    }
+}
+
+void enroll(Student& student, Course& course) {
+    student.enroll(&course);
+    course.enrollStudent(&student);
+}
+
+}  // namespace
+
 int main() {
-    BudgetStudent alice("Alice", 1500), ivan("Ivan", 1200);
+    Professor ivanov("Ivanov");
+    Professor petrova("Petrova");
+
+    Course oop("OOP", &ivanov);
+    Course math("Mathematics", &petrova);
+    Course physics("Physics", &ivanov);
+
+    oop.addTopic("Classes and objects");
+    oop.addTopic("Constructors");
+    oop.addTopic("Rule of three");
+    math.addTopic("Limits");
+    math.addTopic("Derivatives");
+    physics.addTopic("Mechanics");
+    physics.addTopic("Thermodynamics");
+    physics.addTopic("Electromagnetism");
+
+    BudgetStudent alice("Alice", 1500);
     PaidStudent bob("Bob", 200000);
-    std::vector<Student*> students{&alice, &bob, &ivan};
-    int total = 0;
-    for (const Student* student : students) {
+    BudgetStudent gleb("Gleb", 1200);
+    ForeignStudent chen("Chen", "China", 200000);
+
+    enroll(alice, oop);
+    enroll(alice, math);
+    enroll(bob, physics);
+    enroll(gleb, oop);
+    enroll(gleb, physics);
+    enroll(chen, math);
+    enroll(chen, physics);
+    enroll(alice, oop);
+    oop.enrollStudent(nullptr);
+
+    std::vector<Student*> all = {&alice, &bob, &gleb, &chen};
+
+    std::cout << "=== Students through Student* ===\n";
+    long long total = 0;
+    for (Student* student : all) {
         total += student->getTuition();
         std::cout << student->getName() << " (" << student->getStatus()
                   << "), tuition: " << student->getTuition() << '\n';
+        for (const Course* course : student->getCourses()) {
+            std::cout << "  " << course->getName() << " (Prof. "
+                      << course->getProfessor()->getName() << ")\n";
+        }
     }
-    std::cout << "Total: " << total << '\n';
+
+    std::cout << "\n=== Courses ===\n";
+    printCourse(oop);
+    printCourse(math);
+    printCourse(physics);
+
+    std::cout << "\nTotal: " << total << '\n';
+    return 0;
 }
