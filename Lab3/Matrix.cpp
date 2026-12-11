@@ -94,14 +94,17 @@ int Matrix::sum() const {
     return total;
 }
 
-Matrix Matrix::transpose() const {
-    Matrix result(cols_, rows_);
+Matrix::Matrix(const Matrix& source, Transposed)
+    : Matrix(source.cols_, source.rows_) {
     for (int i = 0; i < rows_; ++i) {
         for (int j = 0; j < cols_; ++j) {
-            result.data_[j][i] = data_[i][j];
+            data_[i][j] = source.data_[j][i];
         }
     }
-    return result;
+}
+
+Matrix Matrix::transpose() const {
+    return Matrix(*this, Transposed{});
 }
 
 int Matrix::getRows() const {

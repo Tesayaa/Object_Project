@@ -22,6 +22,8 @@ public:
     int getCols() const;
 
 private:
+    struct Transposed {};
+    Matrix(const Matrix& source, Transposed);
     void checkIndices(int i, int j) const;
     void releaseMemory();
 

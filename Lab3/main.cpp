@@ -2,10 +2,11 @@
 
 #include <cstdlib>
 #include <ctime>
+#include <string_view>
 #include <exception>
 #include <iostream>
 
-int main() {
+int main(int argc, char* argv[]) {
     std::srand(static_cast<unsigned>(std::time(nullptr)));
 
     Matrix m1;
@@ -35,6 +36,16 @@ int main() {
     m3.fillRandom();
     std::cout << "\nM3 after random fill\n";
     m3.print();
+
+    if (argc == 2 && std::string_view(argv[1]) == "--copy-demo") {
+        Matrix mm = m3;
+        mm.print();
+        mm.set(0, 0, 999);
+        std::cout << "mm[0,0] = " << mm.get(0, 0)
+                  << ", m3[0,0] = " << m3.get(0, 0) << std::endl;
+        // Только для опыта: оба деструктора освободили бы одну и ту же память.
+        std::_Exit(EXIT_SUCCESS);
+    }
 
     Matrix transposed = m3.transpose();
     std::cout << "\nTransposed M3\n";
