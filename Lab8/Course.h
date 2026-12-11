@@ -12,6 +12,7 @@ public:
     Course(const Course&) = delete;
     Course& operator=(const Course&) = delete;
     static int getCount();
+    static std::string getMostPopularCourseName();
 
     Course(const std::string& name, Professor* professor);
 
@@ -26,6 +27,7 @@ public:
 
 private:
     static int count_;
+    static std::vector<Course*> all_;
     std::string name_;
     std::vector<std::string> topics_;
     Professor* professor_;

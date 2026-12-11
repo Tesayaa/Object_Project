@@ -3,10 +3,14 @@
 #include "Professor.h"
 #include "Student.h"
 
+#include <algorithm>
+
+std::vector<Course*> Course::all_;
 int Course::count_ = 0;
 
 Course::Course(const std::string& name, Professor* professor)
     : name_(name), professor_(professor) {
+    all_.push_back(this);
     ++count_;
 }
 
@@ -48,9 +52,23 @@ int Course::getStudentCount() const {
 }
 
 Course::~Course() {
+    all_.erase(std::remove(all_.begin(), all_.end(), this), all_.end());
     --count_;
 }
 
 int Course::getCount() {
     return count_;
+}
+
+std::string Course::getMostPopularCourseName() {
+    if (all_.empty()) {
+        return {};
+    }
+    const Course* best = all_.front();
+    for (const Course* course : all_) {
+        if (course->getStudentCount() > best->getStudentCount()) {
+            best = course;
+        }
+    }
+    return best->getName();
 }
