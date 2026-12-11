@@ -9,7 +9,7 @@
 
 namespace {
 
-void printCourse(const Course& course) {
+void printCourse(const Course& course, const ForeignStudent& foreign) {
     std::cout << course.getName() << " (Prof. "
               << course.getProfessor()->getName() << ")\n";
     std::cout << "  Topics: " << course.getTopics().size() << '\n';
@@ -18,7 +18,11 @@ void printCourse(const Course& course) {
     }
     std::cout << "  Students: " << course.getStudentCount() << '\n';
     for (const Student* student : course.getStudents()) {
-        std::cout << "  - " << student->getName() << '\n';
+        std::cout << "  - " << student->getName();
+        if (student == &foreign) {
+            std::cout << " (" << foreign.getStatus() << ")";
+        }
+        std::cout << '\n';
     }
 }
 
@@ -74,9 +78,9 @@ int main() {
     }
 
     std::cout << "\n=== Courses ===\n";
-    printCourse(oop);
-    printCourse(math);
-    printCourse(physics);
+    printCourse(oop, chen);
+    printCourse(math, chen);
+    printCourse(physics, chen);
 
     int baseScholarshipTotal = 0;
     for (Student* student : all) {
