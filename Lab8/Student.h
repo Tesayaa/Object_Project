@@ -11,6 +11,7 @@ public:
     Student(const Student&) = delete;
     Student& operator=(const Student&) = delete;
     static int getCount();
+    static std::string getStatusSummary();
 
     explicit Student(const std::string& name);
 

@@ -1,6 +1,8 @@
 #include "Student.h"
 
 #include "Course.h"
+#include "BudgetStudent.h"
+#include "PaidStudent.h"
 
 int Student::count_ = 0;
 
@@ -41,4 +43,10 @@ Student::~Student() {
 
 int Student::getCount() {
     return count_;
+}
+
+std::string Student::getStatusSummary() {
+    return "Total students: " + std::to_string(getCount())
+         + " (Budget: " + std::to_string(BudgetStudent::getCount())
+         + ", Paid: " + std::to_string(PaidStudent::getCount()) + ")";
 }

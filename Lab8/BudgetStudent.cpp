@@ -1,7 +1,10 @@
 #include "BudgetStudent.h"
 
+int BudgetStudent::count_ = 0;
+
 BudgetStudent::BudgetStudent(const std::string& name, int scholarship)
     : Student(name), scholarship_(scholarship) {
+    ++count_;
 }
 
 std::string BudgetStudent::getStatus() const {
@@ -14,4 +17,12 @@ int BudgetStudent::getScholarship() const {
 
 int BudgetStudent::getTuition() const {
     return 0;
+}
+
+BudgetStudent::~BudgetStudent() {
+    --count_;
+}
+
+int BudgetStudent::getCount() {
+    return count_;
 }

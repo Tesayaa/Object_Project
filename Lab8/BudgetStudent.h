@@ -4,6 +4,11 @@
 
 class BudgetStudent : public Student {
 public:
+    ~BudgetStudent() override;
+    BudgetStudent(const BudgetStudent&) = delete;
+    BudgetStudent& operator=(const BudgetStudent&) = delete;
+    static int getCount();
+
     BudgetStudent(const std::string& name, int scholarship);
 
     std::string getStatus() const override;
@@ -11,5 +16,6 @@ public:
     int getScholarship() const;
 
 private:
+    static int count_;
     int scholarship_;
 };
